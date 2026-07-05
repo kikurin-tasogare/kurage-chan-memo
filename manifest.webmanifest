@@ -1,0 +1,19 @@
+{
+  "name": "クラゲちゃんメモ",
+  "short_name": "クラゲメモ",
+  "description": "未開封の予備を管理する、クラゲちゃんの買い物メモ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c8e6f0",
+  "theme_color": "#1a7a8c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

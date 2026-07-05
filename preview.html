@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>カードデザイン確認</title>
+    <style>
+      :root {
+        --bg: #fbf7f0;
+        --surface: #fffdf9;
+        --surface-strong: #fff7ea;
+        --text: #29231d;
+        --muted: #756b60;
+        --line: #eadfce;
+        --primary: #8f552f;
+        --primary-dark: #6f3f22;
+        --accent: #d86f45;
+        --danger: #b4493f;
+        --shadow: 0 18px 45px rgba(80, 51, 25, 0.12);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 20px 16px;
+        background: var(--bg);
+      }
+      h2 {
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 24px 0 10px;
+      }
+      h2:first-child { margin-top: 0; }
+
+      /* ---- Card shared styles ---- */
+      .item-list { display: grid; gap: 10px; }
+
+      .item-card {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 14px;
+        background: var(--surface);
+      }
+      .item-card.needs-buy {
+        border-color: rgba(180, 73, 63, 0.35);
+        background: linear-gradient(180deg, #fff8f6 0%, #fffdf9 100%);
+      }
+
+      .category-pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 5px 9px;
+        background: var(--surface-strong);
+        color: var(--primary-dark);
+        font-size: 0.75rem;
+        font-weight: 800;
+      }
+      h3 { margin: 8px 0 0; font-size: 1.1rem; }
+
+      .stock-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #f2eadf;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 800;
+      }
+      .needs-buy .stock-line {
+        background: #fff0ee;
+        color: var(--danger);
+      }
+
+      button {
+        cursor: pointer;
+        font: inherit;
+        border: 0;
+        border-radius: 999px;
+        font-weight: 800;
+      }
+      .primary-button {
+        background: var(--primary);
+        color: #fffdf9;
+        min-height: 38px;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+      }
+      .secondary-button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--primary-dark);
+        min-height: 38px;
+        padding: 6px 14px;
+        font-size: 0.9rem;
+      }
+
+      /* ---- Option A: ボタンをカード右上（編集ボタンの位置） ---- */
+      .item-main {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .item-main .qty-buttons {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      /* ---- Option B: ボタンをカード下部右寄せ（現在の実装） ---- */
+      .qty-buttons-bottom {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        justify-content: flex-end;
+      }
+
+      .label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h2>Option A ― ボタン右上（新しい案）</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin:0 0 12px">カテゴリ・品名・在庫数の横に並ぶ。コンパクトで一覧性が高い。</p>
+    <div class="item-list">
+
+      <article class="item-card needs-buy">
+        <div class="item-main">
+          <div>
+            <span class="category-pill">調味料</span>
+            <h3>醤油</h3>
+          </div>
+          <div class="qty-buttons">
+            <button class="secondary-button">−</button>
+            <button class="primary-button">+1</button>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 0本 / 最低 1本</div>
+      </article>
+
+      <article class="item-card needs-buy">
+        <div class="item-main">
+          <div>
+            <span class="category-pill">日用品</span>
+            <h3>トイレットペーパー</h3>
+          </div>
+          <div class="qty-buttons">
+            <button class="secondary-button">−</button>
+            <button class="primary-button">+1</button>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 1袋 / 最低 1袋</div>
+      </article>
+
+      <article class="item-card needs-buy">
+        <div class="item-main">
+          <div>
+            <span class="category-pill">キッチン</span>
+            <h3>ラップ</h3>
+          </div>
+          <div class="qty-buttons">
+            <button class="secondary-button">−</button>
+            <button class="primary-button">+1</button>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 0本 / 最低 1本</div>
+      </article>
+
+    </div>
+
+    <h2>Option B ― ボタン下部（現在の実装）</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin:0 0 12px">カード下にまとまる。ボタンが大きく押しやすいが、カード高さが増す。</p>
+    <div class="item-list">
+
+      <article class="item-card needs-buy">
+        <div class="item-main" style="display:flex;align-items:flex-start;justify-content:space-between;">
+          <div>
+            <span class="category-pill">調味料</span>
+            <h3>醤油</h3>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 0本 / 最低 1本</div>
+        <div class="qty-buttons-bottom">
+          <button class="secondary-button">−</button>
+          <button class="primary-button">+1</button>
+        </div>
+      </article>
+
+      <article class="item-card needs-buy">
+        <div class="item-main" style="display:flex;align-items:flex-start;justify-content:space-between;">
+          <div>
+            <span class="category-pill">日用品</span>
+            <h3>トイレットペーパー</h3>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 1袋 / 最低 1袋</div>
+        <div class="qty-buttons-bottom">
+          <button class="secondary-button">−</button>
+          <button class="primary-button">+1</button>
+        </div>
+      </article>
+
+      <article class="item-card needs-buy">
+        <div class="item-main" style="display:flex;align-items:flex-start;justify-content:space-between;">
+          <div>
+            <span class="category-pill">キッチン</span>
+            <h3>ラップ</h3>
+          </div>
+        </div>
+        <div class="stock-line">要購入: 残り 0本 / 最低 1本</div>
+        <div class="qty-buttons-bottom">
+          <button class="secondary-button">−</button>
+          <button class="primary-button">+1</button>
+        </div>
+      </article>
+
+    </div>
+
+  </body>
+</html>

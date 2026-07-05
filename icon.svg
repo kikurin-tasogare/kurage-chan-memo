@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">クラゲちゃんメモ</title>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8e6f0"/>
+      <stop offset="100%" stop-color="#1a7a8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#sea)"/>
+  <ellipse cx="256" cy="195" rx="88" ry="68" fill="rgba(255,255,255,0.92)"/>
+  <ellipse cx="256" cy="178" rx="62" ry="38" fill="rgba(200,230,245,0.55)"/>
+  <path d="M190 258c-8 42-6 88 4 118M230 262c-4 48-2 96 6 128M256 260v146M282 262c4 48 2 96-6 128M322 258c8 42 6 88-4 118" stroke="rgba(255,255,255,0.75)" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="230" cy="188" r="8" fill="rgba(26,122,140,0.35)"/>
+  <circle cx="282" cy="188" r="8" fill="rgba(26,122,140,0.35)"/>
+</svg>
